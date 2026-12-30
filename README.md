@@ -43,8 +43,8 @@ If the computer sees the camera but gets no answer, unplug it, take the battery 
 ## Good to know
 - **Before the shot you see the camera's normal picture.** The look appears on the print.
 - **Saving is slow.** The first three full-size prints took 19 to 34 seconds each. `POLAROID/LOG.TXT` on the card notes the times.
-- **New in 1.2, not yet confirmed on the camera:** the camera's app screen seems to show only about 16 levels of each colour,
-  which put rings around lights. Prints on screen now use fine dots instead. Saved prints never had the rings.
+- **Smooth prints on screen, new in 1.2:** the camera's app screen seems to show only about 16 levels of each colour, which put
+  rings around lights. Prints on screen now use fine dots instead. Saved prints never had the rings.
 
 ![The camera screen imitated on a computer: rings before, smooth after](docs/rings-before-after.png)
 
@@ -73,6 +73,9 @@ The a6000's processor lacks some common instructions, and using one halts the ca
 
 ## Credits
 [ma1co](https://github.com/ma1co) for making apps on these cameras possible, Ryan Kunkleman for the measured film, and libjpeg-turbo:
-see [THIRD-PARTY.md](THIRD-PARTY.md). No licence has been chosen for the rest yet.
+see [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Licence
+[MIT](LICENSE). The work listed in [THIRD-PARTY.md](THIRD-PARTY.md) keeps its own terms.
 
 Not affiliated with Sony or Polaroid. Those names belong to their owners.
