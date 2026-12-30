@@ -1,0 +1,2 @@
+package com.sony.scalar.hardware.avio;
+public class DisplayManager { public static final int ASPECT_RATIO_3_2 = 1, ASPECT_RATIO_16_9 = 2, ASPECT_RATIO_4_3 = 3, ASPECT_RATIO_5_3 = 4; public static class DeviceInfo { public int aspect = 2, res_w, res_h; } public static class VideoRect { public int pxLeft, pxTop, pxRight, pxBottom; } public String getActiveDevice() { return ""; } public DeviceInfo getDeviceInfo(String s) { return new DeviceInfo(); } public VideoRect getDisplayedVideoRect() { return null; } public void finish() {} }

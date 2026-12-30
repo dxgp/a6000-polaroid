@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.4.1)
+project(polaroid)
+set(ENABLE_SHARED OFF CACHE BOOL "" FORCE)
+set(ENABLE_STATIC ON CACHE BOOL "" FORCE)
+set(WITH_JPEG8 ON CACHE BOOL "" FORCE)
+set(WITH_SIMD OFF CACHE BOOL "" FORCE)          # the a6000's processor has no NEON
+# Only 16 double registers: anything wider crashes the a6000.
+set(FLAGS "-O3 -march=armv7-a -mtune=cortex-a5 -mfpu=vfpv3-d16 -mfloat-abi=softfp -fvisibility=hidden")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${FLAGS}")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${FLAGS} -std=c++11 -fexceptions")
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+add_subdirectory(${TURBO} turbo)
+add_library(polaroid SHARED polaroid_jni.cpp)
+target_compile_options(polaroid PRIVATE -Wall -Wextra -Wno-missing-field-initializers)
+target_include_directories(polaroid PRIVATE ${TURBO} ${CMAKE_CURRENT_BINARY_DIR}/turbo)
+set_target_properties(polaroid PROPERTIES LINK_FLAGS "-Wl,-Bsymbolic -Wl,--exclude-libs,ALL -Wl,--no-undefined")
+target_link_libraries(polaroid jpeg-static m)

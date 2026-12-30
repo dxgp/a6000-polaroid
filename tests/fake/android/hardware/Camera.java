@@ -1,0 +1,5 @@
+package android.hardware;
+import java.util.*;
+public class Camera { public static Map<String,String> now = new HashMap<String,String>(); public static List<String> log = new ArrayList<String>();
+ public static class Parameters { Map<String,String> m = new HashMap<String,String>(now); public String get(String k) { return m.get(k); } public void set(String k, String v) { m.put(k, v); } public String getSceneMode() { return m.get("scene-mode"); } public int getExposureCompensation() { return Integer.parseInt(m.get("ev")); } public void setExposureCompensation(int v) { m.put("ev", "" + v); } public int getMinExposureCompensation() { return -9; } public int getMaxExposureCompensation() { return 9; } public float getExposureCompensationStep() { return 1 / 3f; } }
+ public Parameters getParameters() { return new Parameters(); } public void setParameters(Parameters p) { now = p.m; log.add("set"); } public void setPreviewDisplay(android.view.SurfaceHolder h) throws java.io.IOException {} public void startPreview() { log.add("startPreview"); } public void stopPreview() { log.add("stopPreview"); } public void cancelAutoFocus() {} }

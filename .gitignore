@@ -1,0 +1,8 @@
+build/
+build-*/
+deps/
+*.keystore
+Polaroid-1.[01].apk
+screens.png
+__pycache__/
+.DS_Store

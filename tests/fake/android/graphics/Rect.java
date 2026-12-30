@@ -1,0 +1,2 @@
+package android.graphics;
+public class Rect { public int left, top, right, bottom; public Rect() {} public Rect(int a, int b, int c, int d) { set(a, b, c, d); } public void set(int a, int b, int c, int d) { left = a; top = b; right = c; bottom = d; } public void set(Rect r) { set(r.left, r.top, r.right, r.bottom); } public int height() { return bottom - top; } public int centerX() { return (left + right) / 2; } public int centerY() { return (top + bottom) / 2; } public String toShortString() { return left + "," + top + "," + right + "," + bottom; } }

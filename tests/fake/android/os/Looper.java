@@ -1,0 +1,2 @@
+package android.os;
+public class Looper { public final java.util.concurrent.ScheduledThreadPoolExecutor x; public Looper(final String n) { x = new java.util.concurrent.ScheduledThreadPoolExecutor(1, new java.util.concurrent.ThreadFactory() { public Thread newThread(Runnable r) { Thread t = new Thread(r, n); t.setDaemon(true); return t; } }); x.setRemoveOnCancelPolicy(true); } public static Looper main = new Looper("main"); }
